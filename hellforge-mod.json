@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "primexus.dreadcone",
+  "name": "Dreadcone",
+  "version": "0.1.0",
+  "description": "Dreadcone prototype: adds a Shredder Tank-derived Automaton enemy to SEAF-tagged missions.",
+  "gameplay": true,
+  "code": {
+    "dll": "dreadcone.dll",
+    "sdk": 20
+  }
+}
