@@ -53,23 +53,38 @@ The under-shield route is intended to reward a risky close approach, not to be a
 The current source registers a Shredder Tank-derived Automaton enemy in a rare, single-unit patrol on difficulty 8 and
 above, without a director-tag restriction. Its registered entity resource is
 `primexus/dreadcone/entity`. The project includes a `dev-spawner.json` registration for Dev Spawner 0.5.2+, where it
-appears as **Dreadcone** under the Automaton MODS list. It is marked untried by Dev Spawner. The CMake build copies the
-registration next to the staged manifest and DLL.
+appears as **Dreadcone** under the Automaton MODS list. It is marked untried by Dev Spawner. The CMake build stages the
+spawner registration and model data next to the manifest and DLL.
 
-This proves only the HellForge enemy registration and spawn path. In game, the prototype still uses the Shredder Tank's
-model, movement, weapons, and behavior. It does **not** implement the Dreadcone model, buried state, emergence trigger,
-shield, four-turret logic, EMS response, aircraft lockout, or either defeat route.
+The current test model is a simple cylinder generated as an OBJ in `model/cylinder.obj`, applied to a copy of the
+Liberator unit because HellForge cannot rewrite the Shredder Tank's mesh format yet. This is a visual test: the unit
+copy also brings the Liberator's material and physics. Its tag title is **Dreadcone** and it starts at a 3x creation
+scale; change `scale_min` in `src/dreadcone.c` to tune newly spawned units.
+
+The shield prototype uses the Harvester's network-compatible base, then takes the shared unit, health, AI, locomotion,
+sensing, transport, status-effect, and behavior records from the Shredder Tank. Copying only the Harvester's
+`ShieldComponentData` onto a Shredder-based entity made its networked component set incompatible with every existing
+entity, so HellForge refused registration. This revised composition is experimental and unverified in game; the
+Harvester's other components (including weapon mounts) remain unless explicitly replaced. The prototype also does
+**not** implement the buried state, emergence trigger, four-turret logic, EMS response, aircraft lockout, or either
+defeat route.
 
 ## Development milestones
 
 1. Verify the unrestricted prototype patrol and test the Dreadcone entry in Dev Spawner.
-2. Establish a workable scale and create the pinecone fortress model and supporting game data.
+2. Tune the test model's scale and collision, then create the pinecone fortress model and supporting game data.
 3. Identify the entity components or runtime hooks needed for the shield, slow movement, turrets, and EMS response.
 4. Prototype the buried-to-deployed transition and activity-based deployment criteria.
 5. Implement and test both defeat routes, including movement and asphyxiation beneath the shield.
 6. Tune spawn frequency, damage, shield health, audio/HUD warnings, and mission pacing.
-7. Investigate adding a Dreadcone presence modifier to the planet/operation deployment screen, including whether a
-   game-data or UI hook can support it.
+7. Investigate registering Dreadcone as a planet subfaction and showing its presence on the deployment screen.
+   - The HellForge planet catalogue includes Hive Lords as the built-in Terminid subfaction `hive-lords`. The installed
+     C SDK can register enemies, squads, and replacements and gate them on existing director tags, but has no API for
+     registering a subfaction or director tag.
+   - This likely needs HellForge-side metadata/catalogue and planet UI support, plus a way to carry the selected
+     subfaction into mission director conditions. First verify whether the game accepts and displays an unknown
+     subfaction key; if not, identify the required game-data/UI hook and its compatibility risks.
+   - The HellForge loader and launcher source are not in this repository, so core API work would need to happen there.
 
 Some of these mechanics may require HellForge SDK support or game hooks that do not yet exist. Keep them as explicit
 feasibility questions until tested rather than treating them as implemented features.
@@ -87,5 +102,6 @@ For a one-click build and staging run, launch `build-mod.bat` from Explorer or a
 ```
 
 The preset is specific to this machine's HellForge path; update `CMakeLists.txt` and `CMakePresets.json` if the
-installation moves. The manifest targets HellForge C SDK 20. The enemy registration calls used by the prototype
-require SDK 17 or newer.
+installation moves. Regenerate the cylinder OBJ with `python model/build_cylinder_obj.py`; then rebuild its unit data
+with the CMake build, which stages the data spec and OBJ with the manifest and DLL. The manifest targets HellForge C
+SDK 20. The enemy registration calls used by the prototype require SDK 17 or newer.
