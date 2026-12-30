@@ -51,24 +51,25 @@ The under-shield route is intended to reward a risky close approach, not to be a
 ## Prototype status
 
 The current source registers a Shredder Tank-derived Automaton enemy in a rare, single-unit patrol on difficulty 8 and
-above, without a director-tag restriction. Press **F7** in a solo mission to attempt a local spawn 12 metres in front
-of the Helldiver. This debug path calls HellForge's low-level `RequestEntitySpawn` function with a zeroed spawn context;
-the context is not fully documented, so this is experimental and may fail or crash. It is deliberately restricted to
-solo sessions and is not replicated to other players.
+above, without a director-tag restriction. Its registered entity resource is
+`primexus/dreadcone/entity`. The project includes a `dev-spawner.json` registration for Dev Spawner 0.5.2+, where it
+appears as **Dreadcone** under the Automaton MODS list. It is marked untried by Dev Spawner. The CMake build copies the
+registration next to the staged manifest and DLL.
 
 This proves only the HellForge enemy registration and spawn path. In game, the prototype still uses the Shredder Tank's
-model, movement, weapons, and behavior. The direct spawn needs in-game verification. It does **not** implement the
-Dreadcone model, buried state, emergence trigger, shield, four-turret logic, EMS response, aircraft lockout, or either
-defeat route.
+model, movement, weapons, and behavior. It does **not** implement the Dreadcone model, buried state, emergence trigger,
+shield, four-turret logic, EMS response, aircraft lockout, or either defeat route.
 
 ## Development milestones
 
-1. Verify the experimental F7 spawn and unrestricted prototype patrol in game.
+1. Verify the unrestricted prototype patrol and test the Dreadcone entry in Dev Spawner.
 2. Establish a workable scale and create the pinecone fortress model and supporting game data.
 3. Identify the entity components or runtime hooks needed for the shield, slow movement, turrets, and EMS response.
 4. Prototype the buried-to-deployed transition and activity-based deployment criteria.
 5. Implement and test both defeat routes, including movement and asphyxiation beneath the shield.
 6. Tune spawn frequency, damage, shield health, audio/HUD warnings, and mission pacing.
+7. Investigate adding a Dreadcone presence modifier to the planet/operation deployment screen, including whether a
+   game-data or UI hook can support it.
 
 Some of these mechanics may require HellForge SDK support or game hooks that do not yet exist. Keep them as explicit
 feasibility questions until tested rather than treating them as implemented features.

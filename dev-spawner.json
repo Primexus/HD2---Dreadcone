@@ -1,0 +1,11 @@
+{
+  "devspawner": 1,
+  "enemies": [
+    {
+      "name": "primexus/dreadcone/entity",
+      "title": "Dreadcone",
+      "faction": "automatons",
+      "size": "tank"
+    }
+  ]
+}
